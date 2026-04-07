@@ -9,8 +9,35 @@ const normalizeList = (value) =>
         .filter(Boolean);
 
 const getRecipes = async (req, res) => {
-  const recipes = await Recipe.find().populate("owner", "name email").sort({ createdAt: -1 });
-  res.json(recipes);
+  const page = Math.max(Number(req.query.page) || 1, 1);
+  const limit = Math.max(Number(req.query.limit) || 6, 1);
+  const shouldPaginate = req.query.page || req.query.limit || req.query.paginate === "true";
+
+  if (!shouldPaginate) {
+    const recipes = await Recipe.find().populate("owner", "name email").sort({ createdAt: -1 });
+    return res.json(recipes);
+  }
+
+  const totalRecipes = await Recipe.countDocuments();
+  const totalPages = Math.max(Math.ceil(totalRecipes / limit), 1);
+  const currentPage = Math.min(page, totalPages);
+  const recipes = await Recipe.find()
+    .populate("owner", "name email")
+    .sort({ createdAt: -1 })
+    .skip((currentPage - 1) * limit)
+    .limit(limit);
+
+  res.json({
+    items: recipes,
+    pagination: {
+      page: currentPage,
+      limit,
+      totalItems: totalRecipes,
+      totalPages,
+      hasPreviousPage: currentPage > 1,
+      hasNextPage: currentPage < totalPages
+    }
+  });
 };
 
 const createRecipe = async (req, res) => {

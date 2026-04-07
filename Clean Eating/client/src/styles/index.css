@@ -107,6 +107,73 @@ button, input, textarea, select { font: inherit; }
 .nutrition-row dt { color: var(--ink-soft); font-size: 0.82rem; }
 .nutrition-row dd { margin: 0.25rem 0 0; font-weight: 700; }
 .meta-text, .muted-note, .chart-header span, .section-heading span { color: var(--ink-soft); }
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding: 1rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(31, 77, 58, 0.08);
+  box-shadow: 0 18px 46px rgba(31, 77, 58, 0.1);
+}
+.pagination-actions, .pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.pagination-actions {
+  flex-wrap: wrap;
+}
+.pagination-number {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #33425b;
+  cursor: pointer;
+  font-weight: 700;
+}
+.pagination-number.active-page {
+  background: linear-gradient(135deg, #5f57f5, #4c3dd8);
+  color: white;
+  border-color: rgba(95, 87, 245, 0.2);
+  box-shadow: 0 0 0 6px rgba(95, 87, 245, 0.16);
+}
+.pagination-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: none;
+  background: transparent;
+  color: #33425b;
+  cursor: pointer;
+  padding: 0.65rem 0.3rem;
+  font-weight: 700;
+}
+.pagination-nav:disabled,
+.pagination-number:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.pagination-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.pagination-ellipsis {
+  color: #33425b;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding-inline: 0.1rem;
+}
+.pagination-summary {
+  margin: 0;
+  color: #33425b;
+  font-weight: 700;
+}
 .tracker-list, .insights-list { display: grid; gap: 1rem; }
 .bar-chart {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 0.75rem;
@@ -143,6 +210,9 @@ button, input, textarea, select { font: inherit; }
 @media (max-width: 720px) {
   .grid-two, .nutrition-row { grid-template-columns: 1fr; }
   .topnav, .topbar-actions { flex-wrap: wrap; }
+  .pagination-bar, .pagination-actions { flex-direction: column; align-items: stretch; }
+  .pagination-pages { justify-content: center; flex-wrap: wrap; }
+  .pagination-summary { text-align: center; }
   .page-shell { padding-inline: 1rem; }
   .hero-banner, .panel, .auth-card, .hero-card { padding: 1.2rem; border-radius: 20px; }
 }
